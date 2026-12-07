@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-ink: #1f2937;
+  --color-muted: #6b7280;
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  background: #fafaf9;
+  color: var(--color-ink);
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Leaflet sits under the sticky header */
+.leaflet-container {
+  z-index: 0;
+  font-family: inherit;
+}
+
+.bus-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes qf-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.qf-live-dot {
+  animation: qf-pulse 1.4s ease-in-out infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-sheet {
+    padding: 0 !important;
+  }
+}
