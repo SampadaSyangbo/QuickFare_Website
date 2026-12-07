@@ -103,6 +103,26 @@ export const NE: Record<string, string> = {
   'Ask a family member to apply for a printed QuickFare card for you. They can top it up from their phone, and you just show the card on the bus.':
     'परिवारको सदस्यलाई तपाईंका लागि छापिएको QuickFare कार्डको आवेदन दिन भन्नुहोस्। उहाँले आफ्नो फोनबाट रिचार्ज गर्न सक्नुहुन्छ, तपाईंले बसमा कार्ड देखाए पुग्छ।',
 
+  'Get started →': 'सुरु गर्नुहोस् →',
+  'Recharge →': 'रिचार्ज गर्नुहोस् →',
+  'How to do it →': 'कसरी गर्ने →',
+
+  // ---------- help page
+  'How to travel with QuickFare': 'QuickFare बाट कसरी यात्रा गर्ने',
+  'Two taps per trip: one when you get on, one when you get off.': 'हरेक यात्रामा दुई ट्याप: एक चढ्दा, एक झर्दा।',
+  'Tap in - when you get on': 'चढ्दा ट्याप',
+  'Open QuickFare on your phone and log in. Your QR code is on the "My Card" page.': 'फोनमा QuickFare खोलेर लग इन गर्नुहोस्। तपाईंको QR कोड "मेरो कार्ड" पृष्ठमा हुन्छ।',
+  'Show the QR code to the conductor. The code changes every 30 seconds, so a screenshot will not work.': 'कन्डक्टरलाई QR कोड देखाउनुहोस्। कोड हरेक ३० सेकेन्डमा बदलिन्छ, त्यसैले स्क्रिनसटले काम गर्दैन।',
+  'Wait for the green "BOARDED" screen on the conductor\'s phone. Red means the card was not accepted - the screen says why.': 'कन्डक्टरको फोनमा हरियो "BOARDED" आउन पर्खनुहोस्। रातो आए कार्ड स्वीकार भएन - कारण स्क्रिनमा लेखिएको हुन्छ।',
+  'on your card to get on.': 'कार्डमा हुनुपर्छ।',
+  'Tap out - when you get off': 'झर्दा ट्याप',
+  'Before you get off, show the QR code to the conductor again.': 'झर्नुअघि कन्डक्टरलाई फेरि QR कोड देखाउनुहोस्।',
+  'The fare for the distance you travelled is taken from your card, and you see the new balance.': 'तपाईंले यात्रा गरेको दूरीको भाडा कार्डबाट काटिन्छ र नयाँ ब्यालेन्स देखिन्छ।',
+  'Check the trip any time under "Trips". If something looks wrong, use "Report problem".': '"यात्राहरू" मा जुनसुकै बेला यात्रा हेर्नुहोस्। केही गलत देखिए "समस्या जनाउनुहोस्" थिच्नुहोस्।',
+  'Forgot to tap out? The maximum fare is charged. Open "Trips", press "Correct exit stop" and choose where you got off - the difference comes back to your card.': 'झर्दा ट्याप गर्न बिर्सनुभयो? अधिकतम भाडा काटिन्छ। "यात्राहरू" खोल्नुहोस्, "झरेको स्टप सच्याउनुहोस्" थिचेर झरेको ठाउँ छान्नुहोस् - फरक रकम कार्डमा फिर्ता आउँछ।',
+  'Printed card instead of a phone': 'फोनको सट्टा छापिएको कार्ड',
+  'Show the printed card the same way, when you get on and when you get off. A family member can top it up from their phone.': 'छापिएको कार्ड पनि त्यसै गरी चढ्दा र झर्दा देखाउनुहोस्। परिवारको सदस्यले आफ्नो फोनबाट रिचार्ज गर्न सक्नुहुन्छ।',
+
   // ---------- log in, register, password
   'Use the phone number you registered with.': 'दर्ता गर्दा प्रयोग गरेको फोन नम्बर हाल्नुहोस्।',
   'Mobile number': 'मोबाइल नम्बर',

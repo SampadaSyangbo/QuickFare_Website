@@ -483,19 +483,52 @@ export class SupabaseApi implements Api {
     return { rows: (data ?? []).map(toAudit), total: count ?? 0 };
   }
 
-  subscribe(cb: () => void) {
-    const { data: auth } = this.sb.auth.onAuthStateChange(() => cb());
-    const channel = this.sb
-      .channel('quickfare-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cards' }, cb)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'ledger_entries' }, cb)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicle_positions' }, cb)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'trip_runs' }, cb)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'simulations' }, cb)
-      .subscribe();
-    return () => {
+  // ---------------------------------------------------------------- live updates
+  // One shared realtime channel for the whole app. Supabase returns the existing channel
+  // when the same name is asked for again, and subscribing a channel twice throws, which
+  // blanked every page that uses live data. So pages only add a listener to this hub.
+  private listeners = new Set<() => void>();
+  private liveOff: (() => void) | null = null;
+  private liveTimer = 0;
+
+  private emit() {
+    // many rows can change in one action (fare + ledger + journey): reload once
+    window.clearTimeout(this.liveTimer);
+    this.liveTimer = window.setTimeout(() => this.listeners.forEach((f) => f()), 250);
+  }
+
+  private startLive() {
+    const emit = () => this.emit();
+    const { data: auth } = this.sb.auth.onAuthStateChange((event: string) => {
+      if (event !== 'INITIAL_SESSION') emit();
+    });
+    const channel = this.sb.channel(`quickfare-live-${Math.random().toString(36).slice(2)}`);
+    for (const table of ['cards', 'ledger_entries', 'vehicle_positions', 'trip_runs', 'simulations']) {
+      channel.on('postgres_changes', { event: '*', schema: 'public', table }, emit);
+    }
+    channel.subscribe();
+    this.liveOff = () => {
       auth.subscription.unsubscribe();
       void this.sb.removeChannel(channel);
+    };
+  }
+
+  subscribe(cb: () => void) {
+    this.listeners.add(cb);
+    if (!this.liveOff) {
+      try {
+        this.startLive();
+      } catch (e) {
+        // live updates are a bonus: pages still load and also refresh on a timer
+        console.warn('Live updates unavailable', e);
+      }
+    }
+    return () => {
+      this.listeners.delete(cb);
+      if (!this.listeners.size && this.liveOff) {
+        this.liveOff();
+        this.liveOff = null;
+      }
     };
   }
 }

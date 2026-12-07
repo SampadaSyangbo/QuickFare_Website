@@ -4,6 +4,7 @@ import { AuthProvider, RequireRole } from './auth/AuthContext';
 import { Layout } from './components/Layout';
 import { Spinner } from './components/ui';
 import Home from './pages/public/Home';
+import Help from './pages/public/Help';
 import { ForgotPassword, Login, Register } from './pages/public/Auth';
 import PassengerHome from './pages/passenger/PassengerHome';
 import { DemoGateway, Recharge, RechargeReturn } from './pages/passenger/Recharge';
@@ -35,6 +36,7 @@ const admin = (el: Page): Page => (p) => <RequireRole roles={['ADMIN']}>{el(p)}<
 const ROUTES: [string, Page][] = [
   ['/', () => <Home />],
   ['/map', () => <LiveMap />],
+  ['/help', () => <Help />],
   ['/login', () => <Login />],
   ['/register', () => <Register />],
   ['/forgot-password', () => <ForgotPassword />],

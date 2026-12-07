@@ -7,11 +7,12 @@ import { formatRs } from '../../core/money';
 import { formatCardNumber, makeCardNumber } from '../../core/cardNumber';
 import { useI18n } from '../../lib/i18n';
 
+// Each step opens the page where you do it; tap in / tap out open the help page.
 const steps = [
-  { icon: '📱', title: 'Get your card', text: 'Register with your phone number. You get a digital QuickFare card straight away, or apply for a printed card.' },
-  { icon: '➕', title: 'Add balance', text: 'Recharge online with eSewa or Khalti, or pay cash at a QuickFare counter.' },
-  { icon: '🚌', title: 'Tap in', text: 'Show your QR code to the conductor when you get on. No loose change needed.' },
-  { icon: '✅', title: 'Tap out', text: 'Show it again when you get off. You pay only for the distance you travelled.' },
+  { icon: '📱', to: '/register', title: 'Get your card', text: 'Register with your phone number. You get a digital QuickFare card straight away, or apply for a printed card.' },
+  { icon: '➕', to: '/app/recharge', title: 'Add balance', text: 'Recharge online with eSewa or Khalti, or pay cash at a QuickFare counter.' },
+  { icon: '🚌', to: '/help#tap-in', title: 'Tap in', text: 'Show your QR code to the conductor when you get on. No loose change needed.' },
+  { icon: '✅', to: '/help#tap-out', title: 'Tap out', text: 'Show it again when you get off. You pay only for the distance you travelled.' },
 ];
 
 export default function Home() {
@@ -54,13 +55,20 @@ export default function Home() {
       <section>
         <h2 className="mb-4 text-2xl font-bold">{t('How it works')}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <Card key={s.title}>
-              <div className="mb-2 text-3xl" aria-hidden>{s.icon}</div>
-              <div className="font-bold">{num(i + 1)}. {t(s.title)}</div>
-              <p className="mt-1 text-sm text-stone-600">{t(s.text)}</p>
-            </Card>
-          ))}
+          {steps.map((s, i) => {
+            // a logged-in passenger already has a card, so step 1 opens their cards instead
+            const to = s.to === '/register' && user ? (user.role === 'PASSENGER' ? '/app/cards' : homeFor(user.role)) : s.to;
+            return (
+              <Link key={s.title} to={to} className="group block rounded-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200">
+                <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:border-brand-300 group-hover:shadow-md">
+                  <div className="mb-2 text-3xl" aria-hidden>{s.icon}</div>
+                  <div className="font-bold">{num(i + 1)}. {t(s.title)}</div>
+                  <p className="mt-1 text-sm text-stone-600">{t(s.text)}</p>
+                  <div className="mt-3 text-sm font-semibold text-brand-700 group-hover:underline">{t(s.to.startsWith('/help') ? 'How to do it →' : i === 0 ? 'Get started →' : 'Recharge →')}</div>
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       </section>
 

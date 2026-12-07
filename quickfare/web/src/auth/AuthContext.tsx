@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { api } from '../api';
 import type { Profile, Role } from '../core/types';
-import { navigate } from '../lib/router';
+import { navigate, useLocation } from '../lib/router';
 import { Spinner } from '../components/ui';
 
 interface AuthState {
@@ -54,11 +54,15 @@ export function useAuth() {
 /** Shows children only to the given roles; otherwise sends the user to log in or to their own area. */
 export function RequireRole({ roles, children }: { roles: Role[]; children: ReactNode }) {
   const { user, ready } = useAuth();
+  // the page asked for, taken at render time: reading window.location inside the effect
+  // could already show /login when React runs the effect twice in development
+  const { path, search } = useLocation();
+  const wanted = path + (search.toString() ? `?${search}` : '');
   useEffect(() => {
     if (!ready) return;
-    if (!user) navigate(`/login?next=${encodeURIComponent(window.location.pathname)}`, true);
+    if (!user) navigate(`/login?next=${encodeURIComponent(wanted)}`, true);
     else if (!roles.includes(user.role)) navigate(homeFor(user.role), true);
-  }, [ready, user, roles]);
+  }, [ready, user, roles, wanted]);
   if (!ready || !user || !roles.includes(user.role)) return <Spinner />;
   return <>{children}</>;
 }
