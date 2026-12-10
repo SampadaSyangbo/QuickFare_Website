@@ -4,7 +4,7 @@ import { api, isLocal } from '../../api';
 import { useAuth, homeFor } from '../../auth/AuthContext';
 import { Link, navigate, useLocation } from '../../lib/router';
 import { useAction } from '../../lib/hooks';
-import { Alert, Button, Card, Field, Input } from '../../components/ui';
+import { Alert, Button, Card, Field, Input, PasswordInput } from '../../components/ui';
 import { useI18n } from '../../lib/i18n';
 
 function DemoOtp({ code }: { code: string | null }) {
@@ -45,7 +45,7 @@ export function Login() {
     <Shell title={t('Log in')} subtitle={t('Use the phone number you registered with.')}>
       <form className="space-y-4" onSubmit={(e: FormEvent) => { e.preventDefault(); void act.run(); }}>
         <Field label={t('Mobile number')}><Input inputMode="tel" autoComplete="tel" placeholder="98XXXXXXXX" value={phone} onChange={(e) => setPhone(e.target.value)} required /></Field>
-        <Field label={t('Password')}><Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
+        <Field label={t('Password')}><PasswordInput autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
         {act.error && <Alert>{act.error}</Alert>}
         <Button type="submit" busy={act.busy} className="w-full">{t('Log in')}</Button>
       </form>
@@ -87,8 +87,8 @@ export function Register() {
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void send.run(); }}>
           <Field label={t('Full name')}><Input autoComplete="name" value={form.fullName} onChange={set('fullName')} required /></Field>
           <Field label={t('Mobile number')} hint={t('Nepali mobile number, 10 digits')}><Input inputMode="tel" autoComplete="tel" placeholder="98XXXXXXXX" value={form.phone} onChange={set('phone')} required /></Field>
-          <Field label={t('Password')} hint={t('At least 8 characters')}><Input type="password" autoComplete="new-password" value={form.password} onChange={set('password')} required /></Field>
-          <Field label={t('Confirm password')}><Input type="password" autoComplete="new-password" value={form.confirm} onChange={set('confirm')} required /></Field>
+          <Field label={t('Password')} hint={t('At least 8 characters')}><PasswordInput autoComplete="new-password" value={form.password} onChange={set('password')} required /></Field>
+          <Field label={t('Confirm password')}><PasswordInput autoComplete="new-password" value={form.confirm} onChange={set('confirm')} required /></Field>
           {send.error && <Alert>{send.error}</Alert>}
           <Button type="submit" busy={send.busy} className="w-full">{t('Send OTP')}</Button>
         </form>
@@ -146,7 +146,7 @@ export function ForgotPassword() {
         <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void reset.run(); }}>
           <DemoOtp code={demoCode} />
           <Field label={t('6-digit code')}><Input inputMode="numeric" maxLength={6} className="text-center font-mono text-2xl tracking-[0.5em]" value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} required /></Field>
-          <Field label={t('New password')} hint={t('At least 8 characters')}><Input type="password" autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
+          <Field label={t('New password')} hint={t('At least 8 characters')}><PasswordInput autoComplete="new-password" value={pw} onChange={(e) => setPw(e.target.value)} required /></Field>
           {reset.error && <Alert>{reset.error}</Alert>}
           <Button type="submit" busy={reset.busy} className="w-full">{t('Change password')}</Button>
         </form>

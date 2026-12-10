@@ -1,5 +1,5 @@
 // Shared building blocks. Big touch targets (min 48px) and high contrast throughout.
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
+import { useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from 'react';
 import { formatRs } from '../core/money';
 import { useI18n } from '../lib/i18n';
 
@@ -69,6 +69,26 @@ const inputCls = 'block min-h-12 w-full rounded-xl border border-stone-300 bg-wh
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${inputCls} ${props.className ?? ''}`} />;
+}
+
+/** Password box with a Show / Hide button, so people can check what they typed. */
+export function PasswordInput(props: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const { t } = useI18n();
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="relative">
+      <input {...props} type={shown ? 'text' : 'password'} className={`${inputCls} pr-20 ${props.className ?? ''}`} />
+      <button
+        type="button"
+        onClick={() => setShown((v) => !v)}
+        aria-label={shown ? t('Hide password') : t('Show password')}
+        aria-pressed={shown}
+        className="absolute inset-y-0 right-1 my-1 rounded-lg px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus:outline-none focus:ring-2 focus:ring-brand-200"
+      >
+        {shown ? t('Hide') : t('Show')}
+      </button>
+    </div>
+  );
 }
 
 export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {

@@ -10,7 +10,7 @@ import { compressImage } from '../../lib/image';
 import { formatCardNumber } from '../../core/cardNumber';
 import type { Card as CardT, DiscountType } from '../../core/types';
 import { PrintCards } from '../../components/PrintCards';
-import { Alert, Badge, Button, Card, Empty, Field, Input, Modal, Money, PageHeader, Select, Spinner } from '../../components/ui';
+import { Alert, Badge, Button, Card, Empty, Field, Input, Modal, Money, PageHeader, PasswordInput, Select, Spinner } from '../../components/ui';
 import { useMyCard } from './useMyCard';
 
 const OFFICES = ['Ratnapark counter', 'Kalanki counter', 'Koteshwor counter', 'Lagankhel counter', 'Gongabu Bus Park counter'];
@@ -35,7 +35,7 @@ function UnblockModal({ card, onClose }: { card: CardT | null; onClose: () => vo
     <Modal open={!!card} title={t('Unblock card')} onClose={onClose}>
       <div className="space-y-4">
         <p className="text-sm text-muted">{t('To keep your money safe, confirm it is you with your password and a code sent to your phone.')}</p>
-        <Field label={t('Password')}><Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <Field label={t('Password')}><PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
         {!sent ? (
           <Button variant="secondary" className="w-full" busy={send.busy} onClick={() => void send.run()}>{t('Send code to my phone')}</Button>
         ) : (

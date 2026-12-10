@@ -345,4 +345,8 @@ export const NE: Record<string, string> = {
   'At its last stop (no GPS)': 'अघिल्लो स्टपमा (GPS छैन)',
   'updated just now': 'भर्खरै अद्यावधिक',
   'updated {mins} min ago': '{mins} मिनेटअघि अद्यावधिक',
+  'Show': 'देखाउनुहोस्',
+  'Hide': 'लुकाउनुहोस्',
+  'Show password': 'पासवर्ड देखाउनुहोस्',
+  'Hide password': 'पासवर्ड लुकाउनुहोस्',
 };
